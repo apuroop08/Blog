@@ -1,0 +1,17 @@
+<div class="form">
+    <a href="/" class="btn">Back</a>
+    <div class="form_div" id="register-div">
+        <h1>Register</h1>
+        <form action="/create" method="post" class="input_form" id="register-form">
+            <input type="text" name="username" id="register-username" placeholder="Username">
+            <input type="password" name="password" id="register-password" placeholder="Password">
+            <input type="email" name="email" id="register-email" placeholder="Email">
+            <select name="role" id="register-role">
+                <option value="" disabled selected hidden>--Select the role--</option>
+                <option value="reader">Reader</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button class="btn" id="register-button" type="submit">Register</button>
+        </form>
+    </div>
+</div>

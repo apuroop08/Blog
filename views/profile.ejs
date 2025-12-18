@@ -1,0 +1,29 @@
+<div id="profile">
+    <h1>Hello <%= user.username%></h1>
+    <br>
+    <p>Create a NewPost.</p>
+    <div class="createPost">
+        <form class="postForm" action="/post" method="post">
+            <input type="text" placeholder="Title" name="title">
+            <input type="text" placeholder="What's in your mind . . .?" name="content">
+            <div class="click">
+                <button class="btn">Create</button>
+            </div>
+        </form>
+    </div>
+    <h5>Your post . . .</h5>
+    <br>
+    <div class="posts">
+        <% user.posts.reverse().forEach((post) => { %>
+            <div class="post">
+                <h2><%=post.title%></h2>
+                <a href="/post/<%= post._id %>" class="readmore">Read More . . .</a>
+                <div>
+                    <% if (user && user.role === "admin") { %>
+                        <a class="delete" href="/delete/<%= post._id %>">Delete</a>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>    
+    </div>
+</div>
